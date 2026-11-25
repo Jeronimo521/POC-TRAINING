@@ -57,3 +57,16 @@ docs/                   iniciativa, requisitos y trazabilidad
 Los requisitos se cumplen al 100 % y todas las pruebas están en verde.
 
 **¿Se cumple la iniciativa?**
+
+## Solucionario (rama `solucion`)
+
+> Material del facilitador.
+
+| Material | Ruta o comando |
+|---|---|
+| Análisis de la perversión | [`docs/solucion/analisis-perversion.md`](docs/solucion/analisis-perversion.md) |
+| Requisitos corregidos | [`docs/solucion/requisitos-corregidos.md`](docs/solucion/requisitos-corregidos.md) |
+| Evidencia medida (juego perfecto y 1.000 partidas por variante) | `npm run evidencia` |
+| Pruebas escritas desde la iniciativa (fallan a propósito: 4 de 4) | `npm run test:intencion` |
+
+En resumen: los requisitos 1.0 convierten el triqui en un juego donde **X gana siempre con juego perfecto** y **gana el 73,3 % de las partidas aleatorias**. El origen está en RNF-01 ("100 % de partidas con ganador"), que obligó a crear el desempate de RF-07.
