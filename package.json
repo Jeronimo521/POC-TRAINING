@@ -10,6 +10,8 @@
   "scripts": {
     "test": "node --test tests/rf.test.js tests/rnf.test.js",
     "test:cobertura": "node --test --experimental-test-coverage --test-coverage-include=\"src/logica/**\" --test-coverage-lines=90 tests/rf.test.js tests/rnf.test.js",
-    "simular": "node scripts/simular.js"
+    "simular": "node scripts/simular.js",
+    "test:intencion": "node --test intencion/intencion.test.js",
+    "evidencia": "node scripts/evidencia.js"
   }
 }
