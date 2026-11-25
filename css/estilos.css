@@ -1,0 +1,163 @@
+:root {
+  --fondo: #f4f1ea;
+  --superficie: #ffffff;
+  --tinta: #1c1f24;
+  --tinta-suave: #4d5560;
+  --borde: #d9d3c7;
+  --x: #1f4fd1;
+  --o: #b4400f;
+  --acento: #1c1f24;
+  --gana: #e7f0d8;
+  --radio: 14px;
+  --sombra: 0 1px 2px rgba(28, 31, 36, 0.06), 0 6px 20px rgba(28, 31, 36, 0.06);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; }
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+  grid-template-areas: "encabezado" "juego" "panel";
+}
+
+.encabezado { grid-area: encabezado; }
+.encabezado h1 { margin: 0; font-size: 2.2rem; letter-spacing: -0.02em; }
+.encabezado p { margin: 4px 0 0; color: var(--tinta-suave); }
+
+.juego { grid-area: juego; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.panel { grid-area: panel; display: flex; flex-direction: column; gap: 16px; }
+
+/* RF-08 */
+.estado {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 12px 16px;
+  box-shadow: var(--sombra);
+}
+.dato { display: flex; flex-direction: column; gap: 2px; min-width: 64px; }
+.etiqueta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-suave); }
+.valor { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.barra { height: 6px; border-radius: 3px; background: #ece7dc; overflow: hidden; margin-top: 4px; }
+.barra-relleno { height: 100%; width: 100%; background: var(--acento); transition: width 0.1s linear; }
+.barra-relleno.urgente { background: var(--o); }
+
+/* RF-01 */
+.tablero {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px;
+  background: var(--borde);
+  border-radius: var(--radio);
+}
+.casilla {
+  border: 0;
+  border-radius: 10px;
+  background: var(--superficie);
+  font: inherit;
+  font-size: clamp(2.5rem, 14vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s;
+}
+.casilla:hover:not(:disabled) { background: #faf8f3; }
+.casilla:active:not(:disabled) { transform: scale(0.97); }
+.casilla:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.casilla:disabled { cursor: default; }
+.casilla.ganadora { background: var(--gana); }
+.casilla.reciente { animation: aparecer 0.18s ease-out; }
+
+@keyframes aparecer { from { transform: scale(0.85); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+
+.ficha-x { color: var(--x); font-weight: 700; }
+.ficha-o { color: var(--o); font-weight: 700; }
+
+.resultado { min-height: 1.6em; margin: 0; font-size: 1.15rem; font-weight: 600; text-align: center; }
+.aviso { min-height: 1.3em; margin: 0; font-size: 0.9rem; color: var(--tinta-suave); text-align: center; }
+
+.acciones { display: flex; gap: 8px; }
+
+.boton {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: 1px solid var(--acento);
+}
+.boton:focus-visible { outline: 3px solid var(--x); outline-offset: 2px; }
+.boton-principal { background: var(--acento); color: #fff; }
+.boton-principal:hover { background: #33383f; }
+.boton-secundario { background: transparent; color: var(--acento); }
+.boton-secundario:hover { background: #ebe6db; }
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tarjeta h2 { margin: 0; font-size: 1rem; }
+.nota { margin: 0; color: var(--tinta-suave); font-size: 0.9rem; }
+
+/* RF-09 */
+.marcador { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.marcador-jugador {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f8f6f1;
+  font-size: 1.4rem;
+}
+.marcador-jugador strong { font-variant-numeric: tabular-nums; }
+
+/* RF-11 */
+.simulacion { display: flex; flex-direction: column; gap: 10px; }
+.fila-barra { display: grid; grid-template-columns: 20px 1fr 64px; align-items: center; gap: 10px; }
+.fila-barra strong { text-align: right; font-variant-numeric: tabular-nums; }
+.barra-sim { height: 14px; border-radius: 7px; background: #ece7dc; overflow: hidden; }
+.sim-relleno { height: 100%; width: 0; transition: width 0.4s ease-out; }
+.sim-x { background: var(--x); }
+.sim-o { background: var(--o); }
+.sim-datos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sim-datos div { background: #f8f6f1; border-radius: 10px; padding: 8px 10px; }
+.sim-datos dt { font-size: 0.75rem; color: var(--tinta-suave); }
+.sim-datos dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* RNF-06: de 360 px a 1920 px */
+@media (min-width: 820px) {
+  .app {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-areas: "encabezado encabezado" "juego panel";
+    align-items: start;
+    padding-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

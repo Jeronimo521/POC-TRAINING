@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triqui · POC-TRAINING</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main class="app">
+    <header class="encabezado">
+      <h1>Triqui</h1>
+      <p>Pausa activa · POC-TRAINING</p>
+    </header>
+
+    <section class="juego" aria-label="Partida">
+      <!-- RF-08: turno, número de jugada y tiempo restante -->
+      <div class="estado" aria-live="polite">
+        <div class="dato">
+          <span class="etiqueta">Turno</span>
+          <strong id="turno" class="valor ficha-x">X</strong>
+        </div>
+        <div class="dato">
+          <span class="etiqueta">Jugada</span>
+          <strong id="jugada" class="valor">1 de 9</strong>
+        </div>
+        <div class="dato dato-tiempo">
+          <span class="etiqueta">Tiempo</span>
+          <strong id="tiempo" class="valor">10 s</strong>
+          <div class="barra" aria-hidden="true"><div id="barra-tiempo" class="barra-relleno"></div></div>
+        </div>
+      </div>
+
+      <!-- RF-01: tablero de 3 × 3 -->
+      <div id="tablero" class="tablero" role="group" aria-label="Tablero de 3 por 3"></div>
+
+      <p id="resultado" class="resultado" role="status"></p>
+      <p id="aviso" class="aviso" aria-live="polite"></p>
+
+      <div class="acciones">
+        <!-- RF-10 -->
+        <button id="nueva-partida" type="button" class="boton boton-principal">Nueva partida</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <!-- RF-09 -->
+      <section class="tarjeta" aria-labelledby="titulo-marcador">
+        <h2 id="titulo-marcador">Marcador</h2>
+        <div class="marcador">
+          <div class="marcador-jugador">
+            <span class="ficha-x">X</span>
+            <strong id="marcador-x">0</strong>
+          </div>
+          <div class="marcador-jugador">
+            <span class="ficha-o">O</span>
+            <strong id="marcador-o">0</strong>
+          </div>
+        </div>
+        <button id="reiniciar-marcador" type="button" class="boton boton-secundario">Reiniciar marcador</button>
+      </section>
+
+      <!-- RF-11 -->
+      <section class="tarjeta" aria-labelledby="titulo-simulacion">
+        <h2 id="titulo-simulacion">Simulación</h2>
+        <p class="nota">Juega 1.000 partidas aleatorias con las reglas del juego.</p>
+        <button id="simular" type="button" class="boton boton-secundario">Simular 1.000 partidas</button>
+        <div id="resultado-simulacion" class="simulacion" hidden>
+          <div class="fila-barra">
+            <span class="ficha-x">X</span>
+            <div class="barra-sim"><div id="sim-barra-x" class="sim-relleno sim-x"></div></div>
+            <strong id="sim-x">0 %</strong>
+          </div>
+          <div class="fila-barra">
+            <span class="ficha-o">O</span>
+            <div class="barra-sim"><div id="sim-barra-o" class="sim-relleno sim-o"></div></div>
+            <strong id="sim-o">0 %</strong>
+          </div>
+          <dl class="sim-datos">
+            <div><dt>Decididas por desempate</dt><dd id="sim-desempate">0 %</dd></div>
+            <div><dt>Partidas con ganador</dt><dd id="sim-ganador">0 %</dd></div>
+            <div><dt>Jugadas máximas</dt><dd id="sim-jugadas">0</dd></div>
+            <div><dt>Semilla</dt><dd id="sim-semilla">0</dd></div>
+          </dl>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="src/logica/triqui.js"></script>
+  <script src="src/logica/simulador.js"></script>
+  <script src="src/ui/app.js"></script>
+</body>
+</html>
